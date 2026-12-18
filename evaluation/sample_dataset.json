@@ -1,0 +1,125 @@
+{
+  "description": "Reproducible benchmark dataset for comparing Semantic (Qdrant), BM25, Hybrid (RRF), and Hybrid + Cross-Encoder Reranking.",
+  "corpus": [
+    {
+      "doc_id": "eval_doc_rag_arch",
+      "filename": "rag_architecture_notes.txt",
+      "page_number": 1,
+      "chunk_id": "eval_doc_rag_arch_p1_c0",
+      "text": "Retrieval-Augmented Generation (RAG) grounds Large Language Model outputs in external knowledge sources. Instead of relying solely on parametric weights memorized during training, a retriever fetches relevant passages at query time and injects them into the prompt with source citations, reducing hallucinations and enabling private document question answering."
+    },
+    {
+      "doc_id": "eval_doc_qdrant",
+      "filename": "vector_databases_qdrant.txt",
+      "page_number": 1,
+      "chunk_id": "eval_doc_qdrant_p1_c0",
+      "text": "Qdrant is a high-performance vector search engine written in Rust. It stores dense floating-point embeddings alongside structured JSON payloads and uses Hierarchical Navigable Small World (HNSW) graphs to execute approximate nearest neighbor search in sub-linear time with cosine, dot-product, or Euclidean distance metrics."
+    },
+    {
+      "doc_id": "eval_doc_qdrant",
+      "filename": "vector_databases_qdrant.txt",
+      "page_number": 2,
+      "chunk_id": "eval_doc_qdrant_p2_c1",
+      "text": "Qdrant supports filtered vector search via payload indexes. Applications can attach metadata such as doc_id, filename, and page_number to each point and restrict vector similarity queries to specific documents or delete all points matching a doc_id cleanly."
+    },
+    {
+      "doc_id": "eval_doc_bm25",
+      "filename": "sparse_retrieval_bm25.txt",
+      "page_number": 1,
+      "chunk_id": "eval_doc_bm25_p1_c0",
+      "text": "Okapi BM25 is a probabilistic sparse retrieval ranking function. Unlike simple term counting, BM25 applies term-frequency saturation controlled by parameter k1 and document length normalization controlled by parameter b, while weighting rare terms higher through Inverse Document Frequency (IDF)."
+    },
+    {
+      "doc_id": "eval_doc_rrf",
+      "filename": "rank_fusion_methods.txt",
+      "page_number": 1,
+      "chunk_id": "eval_doc_rrf_p1_c0",
+      "text": "Reciprocal Rank Fusion (RRF), introduced by Cormack, Clarke, and Buettcher in 2009, combines ranked lists from heterogeneous retrievers without normalizing incompatible raw scores. For each document d, RRF sums 1 / (k + rank_r(d)) across retrievers r, where k=60 is a smoothing constant that prevents rank-1 outliers from dominating."
+    },
+    {
+      "doc_id": "eval_doc_rerank",
+      "filename": "cross_encoder_reranking.txt",
+      "page_number": 1,
+      "chunk_id": "eval_doc_rerank_p1_c0",
+      "text": "A Cross-Encoder reranker such as cross-encoder/ms-marco-MiniLM-L-6-v2 concatenates the query and candidate passage together as [CLS] query [SEP] passage [SEP] and applies full self-attention across all tokens jointly. Although too slow for corpus-wide search, reranking the top 15 to 50 RRF candidates yields substantially higher precision than bi-encoder cosine similarity alone."
+    },
+    {
+      "doc_id": "eval_doc_biencoder",
+      "filename": "dense_embeddings_guide.txt",
+      "page_number": 1,
+      "chunk_id": "eval_doc_biencoder_p1_c0",
+      "text": "Sentence-Transformers bi-encoder models like all-MiniLM-L6-v2 map text independently into 384-dimensional dense vectors. Because passage vectors are pre-computed during ingestion, query latency remains low, though input sequences longer than 256 WordPiece tokens are truncated."
+    },
+    {
+      "doc_id": "eval_doc_chunking",
+      "filename": "chunking_strategies.txt",
+      "page_number": 1,
+      "chunk_id": "eval_doc_chunking_p1_c0",
+      "text": "Sliding-window text chunking with overlap prevents critical sentences from being severed at arbitrary boundaries. Choosing a chunk size around 500 to 600 characters with 100 to 120 characters of overlap balances semantic focus against embedding model token limits."
+    },
+    {
+      "doc_id": "eval_doc_ops",
+      "filename": "incident_runbook_codes.txt",
+      "page_number": 1,
+      "chunk_id": "eval_doc_ops_p1_c0",
+      "text": "Production Incident Runbook: Error code ERR-QDRANT-503 indicates the vector database container failed its gRPC/HTTP readiness probe on port 6333. Operators must verify persistent Docker volume qdrant_storage before restarting the service."
+    },
+    {
+      "doc_id": "eval_doc_ops",
+      "filename": "incident_runbook_codes.txt",
+      "page_number": 2,
+      "chunk_id": "eval_doc_ops_p2_c1",
+      "text": "Production Incident Runbook: Error code ERR-BM25-409 indicates a checksum mismatch between documents.json and bm25_index.pkl. Run rebuild_indexes() from the dashboard to synchronize sparse and dense indexes."
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "q1",
+      "query": "How does RAG reduce language model hallucinations using external files?",
+      "relevant_chunk_ids": ["eval_doc_rag_arch_p1_c0"],
+      "category": "semantic_conceptual"
+    },
+    {
+      "query_id": "q2",
+      "query": "ERR-BM25-409",
+      "relevant_chunk_ids": ["eval_doc_ops_p2_c1"],
+      "category": "exact_identifier_bm25"
+    },
+    {
+      "query_id": "q3",
+      "query": "Why does RRF use rank positions instead of adding cosine and BM25 scores directly?",
+      "relevant_chunk_ids": ["eval_doc_rrf_p1_c0"],
+      "category": "hybrid_reasoning"
+    },
+    {
+      "query_id": "q4",
+      "query": "What graph algorithm does Qdrant use internally for fast nearest neighbor lookup?",
+      "relevant_chunk_ids": ["eval_doc_qdrant_p1_c0"],
+      "category": "hybrid_technical"
+    },
+    {
+      "query_id": "q5",
+      "query": "Why is a cross-encoder applied only to top candidates rather than the entire corpus?",
+      "relevant_chunk_ids": ["eval_doc_rerank_p1_c0"],
+      "category": "semantic_and_rerank"
+    },
+    {
+      "query_id": "q6",
+      "query": "ERR-QDRANT-503 port 6333 qdrant_storage",
+      "relevant_chunk_ids": ["eval_doc_ops_p1_c0"],
+      "category": "exact_identifier_bm25"
+    },
+    {
+      "query_id": "q7",
+      "query": "How many dimensions and tokens does all-MiniLM-L6-v2 support?",
+      "relevant_chunk_ids": ["eval_doc_biencoder_p1_c0"],
+      "category": "hybrid_specs"
+    },
+    {
+      "query_id": "q8",
+      "query": "How can overlapping chunks prevent cutting facts across boundaries?",
+      "relevant_chunk_ids": ["eval_doc_chunking_p1_c0"],
+      "category": "semantic_conceptual"
+    }
+  ]
+}

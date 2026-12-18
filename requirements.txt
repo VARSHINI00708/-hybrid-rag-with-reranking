@@ -1,0 +1,28 @@
+# Core Web UI
+streamlit>=1.39.0,<2.0.0
+
+# Vector Database Client (supports query_points API + local :memory: mode for tests)
+qdrant-client>=1.12.0,<2.0.0
+
+# Dense Embeddings & Cross-Encoder Reranking
+# Note: torch CPU wheel can be installed separately in Dockerfile for smaller images
+sentence-transformers>=3.3.0,<4.0.0
+torch>=2.2.0
+
+# Sparse Keyword Retrieval (BM25)
+rank-bm25>=0.2.2
+
+# Document Extraction (PDF, DOCX, TXT)
+PyMuPDF>=1.24.0
+python-docx>=1.1.2
+
+# LLM Providers (Optional at runtime; used when API keys are configured)
+google-genai>=1.0.0
+openai>=1.50.0
+
+# Configuration & Utilities
+python-dotenv>=1.0.1
+numpy>=1.26.0,<3.0.0
+
+# Testing
+pytest>=8.3.0
